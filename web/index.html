@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050c14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>海鲸电竞 · 英雄联盟陪练下单平台</title>
+<meta name="description" content="海鲸电竞 —— 英雄联盟线上陪练下单平台，男女陪玩在线选人、自助下单、服务完成自动结算。">
+<link rel="stylesheet" href="/css/style.css?v=29">
+<link rel="stylesheet" href="/css/mobile.css?v=29">
+<link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+<link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="manifest" href="/manifest.json">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <filter id="windFlow" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.011" numOctaves="2" seed="11" result="noise">
+      <animate attributeName="baseFrequency" dur="16s" values="0.005 0.011;0.0075 0.015;0.0055 0.0105;0.005 0.011" repeatCount="indefinite"></animate>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+  </filter>
+</svg>
+<canvas id="bgCanvas"></canvas>
+<div class="bg-aura"></div>
+<div class="bg-grid"></div>
+
+<!-- ================= 顶栏 ================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home">
+      <div class="brand-mark"><img src="/assets/logo-mark.jpg" alt="海鲸电竞"></div>
+      <div class="brand-txt"><b>海鲸电竞</b><span>HAIJING ESPORTS</span></div>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="topbar-right" id="topbarRight"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 首页 ================= -->
+  <section class="page active" id="page-home">
+    <div class="wrap">
+      <div class="hero" id="heroStage">
+        <div class="hero-bg">
+          <img class="hero-art" src="/assets/poster.jpg" alt="永恩与亚索 宣传画">
+          <div class="hair-layer hair-yone"><img src="/assets/poster.jpg" alt=""></div>
+          <div class="hair-layer hair-yasuo"><img src="/assets/poster.jpg" alt=""></div>
+        </div>
+        <div class="sword-aura">
+          <span class="aura-bloom"></span>
+          <span class="aura-edge"></span>
+        </div>
+        <div class="hero-wind"></div>
+        <div class="hero-mist"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-in">
+          <div class="hero-badge"><i></i> 全店实名认证 · 段位截图审核 · 服务完成即时结算</div>
+          <h1>海鲸电竞</h1>
+          <div class="hero-sub">英雄联盟 <em>陪练选人 · 自助下单 · 自动结算</em></div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="#boosters">立即挑选陪玩 →</button>
+            <button class="btn btn-ghost" onclick="openCertJoin()">打手入驻认证</button>
+            <span style="font-size:12.5px;color:#8fb2cc" id="heroTip">店长在线 · 3 分钟内派单</span>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statBoosters">--</b><span>认证陪玩</span></div>
+            <div><b id="statOrders">--</b><span>完成订单</span></div>
+            <div><b id="statRating">--</b><span>平均评分</span></div>
+            <div><b>5</b><span>支持模式</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 游戏模式 ================= -->
+  <section class="page" id="page-modes">
+    <div class="wrap">
+      <div class="section" style="padding-top:36px">
+        <div class="section-head">
+          <div><h2>游戏模式</h2><p>覆盖英雄联盟全主流玩法，价格按陪玩单价 × 时长计算</p></div>
+          <a class="more" href="#boosters">全部陪玩 →</a>
+        </div>
+        <div class="mode-grid" id="modeGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 平台保障 ================= -->
+  <section class="page" id="page-guarantee">
+    <div class="wrap">
+      <div class="section" style="padding-top:36px">
+        <div class="section-head">
+          <div><h2>平台保障</h2><p>每一单都走平台流程，钱不经手打手，先服务后结算</p></div>
+        </div>
+        <div class="mode-grid" style="grid-template-columns:repeat(4,1fr)" id="guards">
+          <div class="mode-card"><div class="mode-icon">🛡️</div><h3>段位认证</h3><p>上传段位截图 + 实名信息，店长逐单审核，认证通过才可上架接单。</p></div>
+          <div class="mode-card"><div class="mode-icon">⚡</div><h3>自动派单</h3><p>在线陪玩自动接单，下单 3 分钟内响应，超时可无理由取消退款。</p></div>
+          <div class="mode-card"><div class="mode-icon">💰</div><h3>自动结算</h3><p>服务完成系统即时核算应结金额并生成结算单，流水可查、账目清晰。</p></div>
+          <div class="mode-card"><div class="mode-icon">🎧</div><h3>全程语音</h3><p>峡谷排位、灵活组排默认全程开麦，指挥、教学、连麦氛围全都有。</p></div>
+        </div>
+      </div>
+
+      <div class="section reveal">
+        <div class="panel panel-pad" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h3 style="font-size:21px;letter-spacing:1.4px">你也是高手？来海鲸当陪玩打手</h3>
+            <p style="color:var(--muted);font-size:13.5px;margin-top:8px">
+              上传实名信息、游戏 ID、段位截图即可提交认证。店长审核通过后立即上架，
+              服务完成即在系统内自动出账，结算规则以店长后台设置为准。
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="openCertJoin()">提交认证资料</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 找陪玩 ================= -->
+  <section class="page" id="page-boosters">
+    <div class="wrap">
+      <div class="section" style="padding-top:30px">
+        <div class="section-head">
+          <div><h2>在线陪玩</h2><p>先听音卡，再看段位，选中直接下单</p></div>
+          <span class="more" id="vcCount">0 张音卡</span>
+        </div>
+        <div class="vc-wall" id="vcWall"></div>
+      </div>
+      <div class="section" style="padding-top:6px">
+        <div class="section-head">
+          <div><h2>陪玩大厅</h2><p id="boosterCount">共 0 位认证陪玩</p></div>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group" id="filterMode"><label>模式</label></div>
+          <div class="filter-group" id="filterGender">
+            <label>性别</label>
+            <button class="chip on" data-gender="">全部</button>
+            <button class="chip" data-gender="male">男陪玩</button>
+            <button class="chip" data-gender="female">女陪玩</button>
+          </div>
+          <div class="filter-group" id="filterSort">
+            <label>排序</label>
+            <button class="chip on" data-sort="hot">人气优先</button>
+            <button class="chip" data-sort="rating">评分优先</button>
+            <button class="chip" data-sort="price_asc">价格从低到高</button>
+            <button class="chip" data-sort="price_desc">价格从高到低</button>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="searchInput" placeholder="搜索昵称 / 英雄 / 标签">
+          </div>
+        </div>
+        <div class="booster-grid" id="boosterList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 我的订单 ================= -->
+  <section class="page" id="page-orders">
+    <div class="wrap">
+      <div class="section" style="padding-top:36px">
+        <div class="section-head">
+          <div><h2>我的订单</h2><p>下单后自动派单，服务完成由系统自动结算给陪玩</p></div>
+          <button class="btn btn-sm" onclick="openRecharge()">充值余额</button>
+        </div>
+        <div class="tabs" id="orderTabs">
+          <button class="tab on" data-status="all">全部</button>
+          <button class="tab" data-status="pending">待接单</button>
+          <button class="tab" data-status="playing">进行中</button>
+          <button class="tab" data-status="done">待确认</button>
+          <button class="tab" data-status="completed">已完成</button>
+          <button class="tab" data-status="cancelled">已取消</button>
+        </div>
+        <div class="order-list" id="orderList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 陪玩中心 ================= -->
+  <section class="page" id="page-center">
+    <div class="wrap">
+      <div class="section" style="padding-top:36px">
+        <div class="section-head">
+          <div><h2>陪玩中心</h2><p>上传认证资料 · 管理接单资料 · 查看结算流水</p></div>
+        </div>
+        <div id="centerBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 店长后台 ================= -->
+  <section class="page" id="page-admin">
+    <div class="wrap">
+      <div class="section" style="padding-top:36px">
+        <div id="adminBody"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <b>海鲸电竞</b> · 英雄联盟线上陪练平台<br>
+      <span id="footAnnounce">全程实名认证，先服务后结算。</span>
+    </div>
+    <div style="text-align:right">
+      店长：<b id="footManager">林海</b> · 客服 QQ <span id="footQQ">800138001</span><br>
+      三个入口：<a href="?portal=boss" style="color:#9fe6ff">老板端</a> ·
+      <a href="?portal=booster" style="color:#9fe6ff">陪玩端</a> ·
+      <a href="?portal=manager" style="color:#9fe6ff">店长端</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= 登录弹窗 ================= -->
+<div class="modal-mask" id="loginMask">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head">
+      <div><h3 id="loginTitle">登录海鲸电竞</h3><p id="loginSub">老板 / 陪玩 / 店长 三套系统独立登录，账号互不通用</p></div>
+      <button class="modal-close" onclick="closeModal('loginMask')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs" id="portalTabs" style="margin-bottom:10px">
+        <button class="tab on" data-portal="boss">老板端</button>
+        <button class="tab" data-portal="booster">陪玩端</button>
+        <button class="tab" data-portal="manager">店长端</button>
+      </div>
+      <div class="tabs" style="margin-bottom:16px">
+        <button class="tab on" data-auth="login">登录</button>
+        <button class="tab" id="regTab" data-auth="register">注册</button>
+      </div>
+      <div id="regRole" style="display:none;margin-bottom:14px">
+        <div class="field" style="margin:0">
+          <label>注册身份</label>
+          <div class="filter-group" id="rolePick">
+            <button class="chip on" data-role="boss">我是老板（下单）</button>
+            <button class="chip" data-role="booster">我是打手（接单）</button>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>账号</label><input class="input" id="authUser" placeholder="请输入账号"></div>
+      <div class="field"><label>密码</label><input class="input" id="authPwd" type="password" placeholder="请输入密码"></div>
+      <div class="field" id="nickField" style="display:none"><label>昵称</label><input class="input" id="authNick" placeholder="给自己起个名字"></div>
+      <div id="demoBox" style="font-size:12px;color:var(--muted);line-height:1.9;background:rgba(255,255,255,.03);padding:12px 14px;border-radius:11px">
+        演示账号（密码均为 <b style="color:#cfe9ff">123456</b>）：<br>
+        老板 <b>boss1</b> · 打手 <b>booster1 ~ booster8</b> · 店长 <b>manager</b>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">登录</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 通用弹窗容器 ================= -->
+<div class="modal-mask" id="modalRoot"><div class="modal" id="modalBox"></div></div>
+<div id="toasts"></div>
+<input type="file" id="hiddenFile" accept="image/*" style="display:none">
+
+<script>
+(function () {
+  var hero = document.getElementById('heroStage');
+  if (!hero) return;
+  var raf = 0, tx = 0, ty = 0;
+  function apply() {
+    hero.style.setProperty('--px', (-tx * 20).toFixed(2));
+    hero.style.setProperty('--py', (-ty * 14).toFixed(2));
+    hero.style.setProperty('--mx', (tx * 12).toFixed(2));
+    hero.style.setProperty('--my', (ty * 9).toFixed(2));
+    raf = 0;
+  }
+  hero.addEventListener('mousemove', function (e) {
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5;
+    ty = (e.clientY - r.top) / r.height - 0.5;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; apply(); });
+})();
+</script><div class="vc-player" id="vcPlayer" hidden>
+  <img class="vc-player-cover" id="vcPlayerCover" alt="">
+  <div class="vc-player-mid">
+    <b id="vcPlayerName">—</b>
+    <div class="vc-wave" id="vcWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <button class="vc-toggle" id="vcToggle" aria-label="播放/暂停">❚❚</button>
+  <button class="vc-close" id="vcClose" aria-label="关闭">✕</button>
+  <audio id="vcAudio" preload="none"></audio>
+</div>
+<script src="/js/app.js?v=29"></script>
+</body>
+</html>

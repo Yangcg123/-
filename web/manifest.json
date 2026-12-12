@@ -1,0 +1,26 @@
+{
+  "name": "海鲸电竞 · 英雄联盟陪练",
+  "short_name": "海鲸电竞",
+  "description": "英雄联盟陪练选人、自助下单、扣点结算",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050c14",
+  "theme_color": "#050c14",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-mark.jpg",
+      "sizes": "400x400",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
